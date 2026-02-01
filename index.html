@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>IFP Mode Skor - Anak Anak yang Mengubah Dunia</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef3ff;
+    padding:20px;
+}
+h1,h2{text-align:center}
+input{
+    font-size:18px;
+    padding:8px;
+    width:300px;
+}
+.soal{
+    background:#fff;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+label{
+    display:block;
+    padding:8px;
+    margin:5px 0;
+    background:#dde3ff;
+    border-radius:8px;
+    font-size:18px;
+}
+button{
+    padding:12px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#3f5cff;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+}
+#hasil{
+    font-size:26px;
+    text-align:center;
+    margin-top:20px;
+}
+footer{
+    text-align:center;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mode Skor</h1>
+<h2>Kelas VI – Anak-Anak yang Mengubah Dunia</h2>
+
+<!-- INPUT NAMA SISWA -->
+<div style="text-align:center;margin-bottom:20px">
+<input type="text" id="nama" placeholder="Masukkan Nama Siswa">
+</div>
+
+<!-- MUSIK -->
+<audio autoplay loop>
+<source src="https://raw.githubusercontent.com/username/repository/main/musik.mp3" type="audio/mpeg">
+</audio>
+
+<form id="quiz"></form>
+
+<div style="text-align:center">
+<button onclick="hitungSkor()">Lihat Skor</button>
+<button onclick="downloadSertifikat()">Download Sertifikat</button>
+</div>
+
+<div id="hasil"></div>
+
+<footer>
+<b>Dibuat oleh Karyadi</b><br>
+SDN 02 Sungai Laur
+</footer>
+
+<script>
+const soal=[
+["Siapakah Malala Yousafzai?",["Aktivis pendidikan","Penyanyi","Atlet","Ilmuwan"],0],
+["Greta Thunberg memperjuangkan isu ...",["Kesehatan","Lingkungan","Pendidikan","Teknologi"],1],
+["Anak dapat mengubah dunia dengan ...",["Kemalasan","Tindakan positif","Kenakalan","Kekerasan"],1],
+["Tokoh inspiratif memiliki sikap ...",["Putus asa","Pantang menyerah","Malas","Egois"],1],
+["Pendidikan penting bagi ...",["Anak saja","Guru","Semua orang","Orang tua"],2],
+["Contoh peduli lingkungan ...",["Menanam pohon","Membuang sampah","Merusak alam","Membakar hutan"],0],
+["Berani berpendapat harus dengan ...",["Marah","Sopan","Kasar","Terpaksa"],1],
+["Anak hebat adalah anak yang ...",["Malas","Jujur","Sombong","Pemarah"],1],
+["Perubahan besar dimulai dari ...",["Orang kaya","Anak-anak","Pejabat","Artis"],1],
+["Tokoh dunia memberi ...",["Masalah","Inspirasi","Ketakutan","Kerugian"],1],
+["Belajar adalah kewajiban ...",["Guru","Siswa","Orang tua","Kepala sekolah"],1],
+["Peduli sesama menciptakan ...",["Keributan","Kedamaian","Masalah","Permusuhan"],1],
+["Menjaga lingkungan tugas ...",["Pemerintah","Guru","Semua orang","Petugas"],2],
+["Anak inspiratif bersikap ...",["Malas","Positif","Negatif","Pasif"],1],
+["Berprestasi perlu ...",["Usaha","Keluhan","Kemalasan","Kemarahan"],0],
+["Sikap baik harus ...",["Dipaksakan","Dibiasakan","Dihindari","Dilarang"],1],
+["Tokoh muda dunia dikenal karena ...",["Kenakalan","Perjuangan","Kemalasan","Kemarahan"],1],
+["Contoh tanggung jawab siswa ...",["Membolos","Belajar","Bermain","Tidur"],1],
+["Anak dapat memberi dampak ...",["Buruk","Baik","Negatif","Merugikan"],1],
+["Mengubah dunia dimulai dari ...",["Diri sendiri","Orang lain","Paksaan","Kemalasan"],0]
+];
+
+const quiz=document.getElementById("quiz");
+soal.forEach((s,i)=>{
+let html=`<div class="soal"><b>${i+1}. ${s[0]}</b>`;
+s[1].forEach((p,j)=>{
+html+=`<label><input type="radio" name="s${i}" value="${j}"> ${p}</label>`;
+});
+html+=`</div>`;
+quiz.innerHTML+=html;
+});
+
+let skorAkhir=0;
+
+function hitungSkor(){
+skorAkhir=0;
+soal.forEach((s,i)=>{
+let j=document.querySelector(`input[name=s${i}]:checked`);
+if(j && j.value==s[2]) skorAkhir+=5;
+});
+document.getElementById("hasil").innerHTML="Skor : <b>"+skorAkhir+"</b> / 100";
+}
+
+function downloadSertifikat(){
+let nama=document.getElementById("nama").value;
+if(nama==""){ alert("Masukkan nama siswa"); return; }
+
+let canvas=document.createElement("canvas");
+canvas.width=900; canvas.height=600;
+let c=canvas.getContext("2d");
+
+c.fillStyle="#f2f6ff";
+c.fillRect(0,0,900,600);
+c.fillStyle="#000";
+c.font="32px Arial";
+c.fillText("SERTIFIKAT HASIL BELAJAR",230,100);
+c.font="24px Arial";
+c.fillText("Diberikan kepada :",330,180);
+c.font="28px Arial";
+c.fillText(nama,350,230);
+c.font="22px Arial";
+c.fillText("Materi : Anak-Anak yang Mengubah Dunia",200,300);
+c.fillText("Skor : "+skorAkhir,390,350);
+c.fillText("Dibuat oleh Karyadi",330,420);
+c.fillText("SDN 02 Sungai Laur",310,460);
+
+let link=document.createElement("a");
+link.download="sertifikat-"+nama+".png";
+link.href=canvas.toDataURL();
+link.click();
+}
+</script>
+
+</body>
+</html>
+
+https://iyakaryadi02sl.github.io/musik-suara/
+<audio id="bgm" src="audio/music.mp3" loop autoplay></audio>
